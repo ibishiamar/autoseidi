@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Veturat - AutoSallon Seidi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0A0A0A;
+            color: #E0E0E0;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+            width: 100%;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(12px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(227,27,35,0.3);
+            padding: 16px 0;
+        }
+
+        .header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(120deg, #fff, #E31B23);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #DDD;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #E31B23;
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: white;
+        }
+
+        .page-hero {
+            padding: 140px 0 60px;
+            text-align: center;
+            background: linear-gradient(135deg, #0A0A0A 0%, #1A1A1A 100%);
+        }
+
+        .page-hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+
+        .page-hero p {
+            color: #AAA;
+            font-size: 1.2rem;
+        }
+
+        .filter-bar {
+            background: #111;
+            padding: 30px;
+            border-radius: 28px;
+            margin: 40px 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .filter-group {
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .filter-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #E31B23;
+        }
+
+        .filter-group select, .filter-group input {
+            width: 100%;
+            padding: 12px;
+            background: #222;
+            border: 1px solid #333;
+            color: white;
+            border-radius: 16px;
+            outline: none;
+        }
+
+        .btn-primary {
+            background-color: #E31B23;
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            font-weight: 600;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: #b3151c;
+            transform: translateY(-2px);
+        }
+
+        .cars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .car-card {
+            background: #1A1A1A;
+            border-radius: 20px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid #2A2A2A;
+        }
+
+        .car-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(227, 27, 35, 0.2);
+            border-color: #E31B23;
+        }
+
+        .car-img-container {
+            position: relative;
+            width: 100%;
+            height: 240px;
+            overflow: hidden;
+            background: #0A0A0A;
+        }
+
+        .car-img-slider {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .car-img-slider img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+
+        .car-img-slider img:hover {
+            opacity: 0.9;
+        }
+
+        .slider-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0,0,0,0.7);
+            color: white;
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 18px;
+            transition: 0.3s;
+            z-index: 10;
+        }
+
+        .slider-btn:hover {
+            background: #E31B23;
+        }
+
+        .slider-prev { left: 10px; }
+        .slider-next { right: 10px; }
+
+        .slider-dots {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+            z-index: 10;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.5);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .dot.active {
+            background: #E31B23;
+            width: 20px;
+            border-radius: 10px;
+        }
+
+        .car-info {
+            padding: 20px;
+        }
+
+        .car-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .car-details {
+            display: flex;
+            justify-content: space-between;
+            margin: 12px 0;
+            color: #AAA;
+        }
+
+        .price {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #E31B23;
+            margin: 16px 0;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #E31B23;
+            color: #E31B23;
+            padding: 10px 20px;
+            font-weight: 600;
+            border-radius: 40px;
+            transition: 0.3s;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .btn-outline:hover {
+            background: #E31B23;
+            color: white;
+        }
+
+        footer {
+            background: #050505;
+            padding: 48px 0 24px;
+            text-align: center;
+            border-top: 1px solid #222;
+            margin-top: 60px;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 28px;
+            margin-bottom: 32px;
+            flex-wrap: wrap;
+        }
+
+        .social-icons a {
+            color: #AAA;
+            font-size: 1.8rem;
+            transition: 0.2s;
+        }
+
+        .social-icons a:hover {
+            color: #E31B23;
+            transform: translateY(-3px);
+        }
+
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            display: none;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: #1A1A1A;
+            max-width: 800px;
+            width: 90%;
+            border-radius: 20px;
+            padding: 30px;
+            position: relative;
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+
+        .close-modal {
+            position: absolute;
+            right: 20px;
+            top: 15px;
+            font-size: 30px;
+            cursor: pointer;
+            color: #E31B23;
+            transition: 0.2s;
+        }
+
+        .close-modal:hover {
+            transform: scale(1.2);
+        }
+
+        .modal-gallery {
+            display: flex;
+            gap: 12px;
+            overflow-x: auto;
+            margin: 20px 0;
+            padding-bottom: 10px;
+        }
+
+        .modal-gallery img {
+            width: 150px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.2s;
+            border: 2px solid transparent;
+        }
+
+        .modal-gallery img:hover {
+            border-color: #E31B23;
+            transform: scale(1.05);
+        }
+
+        .specs {
+            background: #222;
+            padding: 16px;
+            border-radius: 16px;
+            margin: 20px 0;
+        }
+
+        .specs p {
+            margin: 8px 0;
+        }
+
+        .lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.98);
+            z-index: 3000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .lightbox.show {
+            display: flex;
+        }
+
+        .lightbox-content {
+            position: relative;
+            max-width: 90vw;
+            max-height: 90vh;
+        }
+
+        .lightbox-img {
+            max-width: 100%;
+            max-height: 85vh;
+            object-fit: contain;
+            border-radius: 10px;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: -50px;
+            right: 0;
+            font-size: 40px;
+            color: #E31B23;
+            cursor: pointer;
+            background: none;
+            border: none;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.3s;
+        }
+
+        .lightbox-close:hover {
+            transform: scale(1.2);
+        }
+
+        .lightbox-prev, .lightbox-next {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0,0,0,0.5);
+            color: white;
+            border: none;
+            font-size: 30px;
+            padding: 15px 20px;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+
+        .lightbox-prev:hover, .lightbox-next:hover {
+            background: #E31B23;
+        }
+
+        .lightbox-prev { left: -70px; }
+        .lightbox-next { right: -70px; }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .cars-grid {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+                gap: 25px;
+            }
+            
+            .lightbox-prev { left: 10px; }
+            .lightbox-next { right: 10px; }
+            .lightbox-close { top: 10px; right: 10px; }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 20px;
+            }
+            
+            .nav-links {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                text-align: center;
+                padding: 20px 0;
+                gap: 16px;
+                background: rgba(10, 10, 10, 0.98);
+                position: absolute;
+                top: 70px;
+                left: 0;
+                right: 0;
+                backdrop-filter: blur(10px);
+                border-bottom: 1px solid rgba(227,27,35,0.3);
+            }
+            
+            .nav-links.show {
+                display: flex;
+            }
+            
+            .mobile-menu {
+                display: block;
+            }
+            
+            .page-hero {
+                padding: 120px 0 40px;
+            }
+            
+            .page-hero h1 {
+                font-size: 2rem;
+            }
+            
+            .page-hero p {
+                font-size: 1rem;
+            }
+            
+            .filter-bar {
+                padding: 20px;
+                gap: 16px;
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .filter-group {
+                min-width: auto;
+            }
+            
+            .cars-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .car-img-container {
+                height: 200px;
+            }
+            
+            .car-title {
+                font-size: 1.2rem;
+            }
+            
+            .car-details {
+                font-size: 0.85rem;
+            }
+            
+            .modal-content {
+                padding: 20px;
+            }
+            
+            .modal-gallery img {
+                width: 100px;
+                height: 70px;
+            }
+            
+            .social-icons {
+                gap: 20px;
+            }
+            
+            .social-icons a {
+                font-size: 1.5rem;
+            }
+            
+            footer p {
+                font-size: 0.8rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 16px;
+            }
+            
+            .logo {
+                font-size: 1.4rem;
+            }
+            
+            .page-hero h1 {
+                font-size: 1.6rem;
+            }
+            
+            .filter-bar {
+                padding: 16px;
+            }
+            
+            .filter-group label {
+                font-size: 0.85rem;
+            }
+            
+            .filter-group select,
+            .filter-group input {
+                padding: 10px;
+                font-size: 0.85rem;
+            }
+            
+            .btn-primary {
+                padding: 10px 20px;
+                font-size: 0.85rem;
+            }
+            
+            .car-info {
+                padding: 16px;
+            }
+            
+            .car-title {
+                font-size: 1.1rem;
+            }
+            
+            .price {
+                font-size: 1rem;
+                margin: 12px 0;
+            }
+            
+            .btn-outline {
+                padding: 8px 16px;
+                font-size: 0.85rem;
+            }
+            
+            .modal-content {
+                padding: 16px;
+            }
+            
+            .modal-gallery img {
+                width: 80px;
+                height: 60px;
+            }
+            
+            .specs p {
+                font-size: 0.85rem;
+            }
+            
+            footer {
+                padding: 30px 0 20px;
+                margin-top: 40px;
+            }
+            
+            footer p {
+                font-size: 0.7rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container header-flex">
+        <a href="index.html" class="logo">AutoSallon Seidi</a>
+        <div class="mobile-menu" id="mobileMenuBtn">
+            <i class="fas fa-bars"></i>
+        </div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Ballina</a></li>
+            <li><a href="veturat.html">Veturat</a></li>
+            <li><a href="index.html#about">Rreth nesh</a></li>
+            <li><a href="index.html#contact">Kontakt</a></li>
+        </ul>
+    </div>
+</header>
+
+<main>
+    <section class="page-hero">
+        <div class="container">
+            <h1>🚗 Veturat tona</h1>
+            <p>Zgjidhni veturën tuaj të ardhshme nga koleksioni ynë</p>
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="filter-bar">
+            <div class="filter-group">
+                <label>Marka</label>
+                <select id="filterBrand" onchange="filterCars()">
+                    <option value="all">Të gjitha</option>
+                    <option value="audi">Audi</option>
+                    <option value="alfa-romeo">Alfa Romeo</option>
+                    <option value="passat">Passat</option>
+                    <option value="bmw">BMW</option>
+                    <option value="mercedes">Mercedes</option>
+                    <option value="skoda">Skoda</option>
+                    <option value="seat">Seat</option>
+                    <option value="volkswagen">Volkswagen</option>
+                    <option value="fiat">Fiat</option>
+                    <option value="opel">Opel</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>Çmimi maksimal (€)</label>
+                <input type="number" id="filterPrice" placeholder="Shembull: 20000" oninput="filterCars()">
+            </div>
+            <div class="filter-group">
+                <label>Viti minimal</label>
+                <input type="number" id="filterYear" placeholder="Shembull: 2015" oninput="filterCars()">
+            </div>
+            <div class="filter-group">
+                <button class="btn-primary" id="resetFilters" onclick="resetFilters()"><i class="fas fa-sync-alt"></i> Filtro</button>
+            </div>
+        </div>
+
+        <div class="cars-grid" id="carsContainer">
+            <!-- Veturat do të jenë këtu -->
+        </div>
+    </div>
+</main>
+
+<!-- Lightbox për Fotot -->
+<div id="lightbox" class="lightbox">
+    <div class="lightbox-content">
+        <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
+        <button class="lightbox-prev" onclick="prevLightboxImage()">❮</button>
+        <img id="lightboxImage" class="lightbox-img" src="" alt="Enlarged Image">
+        <button class="lightbox-next" onclick="nextLightboxImage()">❯</button>
+    </div>
+</div>
+
+<!-- Modal për Detaje -->
+<div id="carModal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal" onclick="closeModal()">&times;</span>
+        <h2 id="modalTitle">Detajet e veturës</h2>
+        <div id="modalGallery" class="modal-gallery"></div>
+        <p id="modalDescription"></p>
+        <div id="modalSpecs"></div>
+        <button class="btn-primary" onclick="contactForCar()"><i class="fas fa-phone-alt"></i> Kontakto për blerje</button>
+    </div>
+</div>
+
+<footer>
+    <div class="container">
+        <div class="social-icons">
+            <a href="https://www.facebook.com/seid.halili.2025" target="_blank"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://www.instagram.com/seidi_auto_seidi_transport/" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.tiktok.com/@seidhalili" target="_blank"><i class="fab fa-tiktok"></i></a>
+        </div>
+        <p>📍 Adresa: KONÇUL - BUJANOC</p>
+        <p>📞 +381 62 890 22 02 | ✉️ info@autosallon-seidi.com</p>
+        <p style="margin-top:32px;">&copy; 2025 AutoSallon Seidi. Të gjitha të drejtat e rezervuara.</p>
+    </div>
+</footer>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    AOS.init({ duration: 800, once: true });
+
+    // Mobile menu toggle
+    const mobileBtn = document.getElementById('mobileMenuBtn');
+    const navLinks = document.getElementById('navLinks');
+    if (mobileBtn) {
+        mobileBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('show');
+        });
+    }
+
+    // Të dhënat e veturave
+    const carsData = [
+        { id: 1, brand: "Audi", model: "A3 2.0 TDI", year: 2010, km: 150000, price: 8500, fuel: "Diesel", transmission: "Manual", engine: "2.0 TDI", image: "assets/img/A3 2.0 TDI 2010/1.jpg", gallery: ["assets/img/A3 2.0 TDI 2010/1.jpg","assets/img/A3 2.0 TDI 2010/2.jpg","assets/img/A3 2.0 TDI 2010/3.jpg"] },
+        { id: 2, brand: "Alfa Romeo", model: "Giulietta 1.4 TB", year: 2015, km: 85000, price: 12500, fuel: "Benzine", transmission: "Manual", engine: "1.4 TB", image: "assets/img/ALFA ROMEO GIULIETTA 1.4 TB/1.jpg", gallery: ["assets/img/ALFA ROMEO GIULIETTA 1.4 TB/1.jpg","assets/img/ALFA ROMEO GIULIETTA 1.4 TB/2.jpg","assets/img/ALFA ROMEO GIULIETTA 1.4 TB/3.jpg"] },
+        { id: 3, brand: "Volkswagen", model: "Passat B6 DSG 2.0 TDI", year: 2015, km: 85000, price: 12500, fuel: "Diesel", transmission: "Automatic", engine: "2.0 TDI", image: "assets/img/ASSAT B6 DSG 2.0 TDI 8v nga Ch/1.jpg", gallery: ["assets/img/ASSAT B6 DSG 2.0 TDI 8v nga Ch/1.jpg","assets/img/ASSAT B6 DSG 2.0 TDI 8v nga Ch/2.jpg","assets/img/ASSAT B6 DSG 2.0 TDI 8v nga Ch/3.jpg","assets/img/ASSAT B6 DSG 2.0 TDI 8v nga Ch/4.jpg"] },
+        { id: 4, brand: "Audi", model: "A3 1.9 TDI 77 KW", year: 2008, km: 150000, price: 7500, fuel: "Diesel", transmission: "Manual", engine: "1.9 TDI", image: "assets/img/AUDI A3 1.9 TDI 77 KW 2008/1.jpg", gallery: ["assets/img/AUDI A3 1.9 TDI 77 KW 2008/1.jpg","assets/img/AUDI A3 1.9 TDI 77 KW 2008/2.jpg","assets/img/AUDI A3 1.9 TDI 77 KW 2008/3.jpg"] },
+        { id: 5, brand: "Audi", model: "A4 2.0 TDI 150 KW", year: 2015, km: 85000, price: 18500, fuel: "Diesel", transmission: "Automatic", engine: "2.0 TDI", image: "assets/img/AudiA4/1.jpg", gallery: ["assets/img/AudiA4/1.jpg","assets/img/AudiA4/2.jpg","assets/img/AudiA4/3.jpg"] },
+        { id: 6, brand: "Volkswagen", model: "Passat B7 1.6 TDI", year: 2011, km: 85000, price: 11500, fuel: "Diesel", transmission: "Automatic", engine: "1.6 TDI", image: "assets/img/B7 DSG F1 2011 NGA CH/1.jpg", gallery: ["assets/img/B7 DSG F1 2011 NGA CH/1.jpg","assets/img/B7 DSG F1 2011 NGA CH/2.jpg","assets/img/B7 DSG F1 2011 NGA CH/3.jpg"] },
+        { id: 7, brand: "BMW", model: "520D Limousine", year: 2011, km: 85000, price: 16500, fuel: "Diesel", transmission: "Automatic", engine: "2.0 D", image: "assets/img/BMW 520d Limousine Automatik 2011/1.jpg", gallery: ["assets/img/BMW 520d Limousine Automatik 2011/1.jpg","assets/img/BMW 520d Limousine Automatik 2011/2.jpg","assets/img/BMW 520d Limousine Automatik 2011/3.jpg","assets/img/BMW 520d Limousine Automatik 2011/4.jpg","assets/img/BMW 520d Limousine Automatik 2011/5.jpg"] },
+        { id: 8, brand: "BMW", model: "E90 320D", year: 2006, km: 85000, price: 8500, fuel: "Diesel", transmission: "Manual", engine: "2.0 D", image: "assets/img/BMW E90 2006 MANUEL/1.jpg", gallery: ["assets/img/BMW E90 2006 MANUEL/1.jpg","assets/img/BMW E90 2006 MANUEL/2.jpg","assets/img/BMW E90 2006 MANUEL/3.jpg"] },
+        { id: 9, brand: "BMW", model: "E90 320D Automatik", year: 2008, km: 85000, price: 9500, fuel: "Diesel", transmission: "Automatic", engine: "2.0 D", image: "assets/img/BMW E90 AUTOMATIK 2.0 DISEL 130 KW 177 PS VITI 2008/1.jpg", gallery: ["assets/img/BMW E90 AUTOMATIK 2.0 DISEL 130 KW 177 PS VITI 2008/1.jpg","assets/img/BMW E90 AUTOMATIK 2.0 DISEL 130 KW 177 PS VITI 2008/2.jpg","assets/img/BMW E90 AUTOMATIK 2.0 DISEL 130 KW 177 PS VITI 2008/3.jpg","assets/img/BMW E90 AUTOMATIK 2.0 DISEL 130 KW 177 PS VITI 2008/4.jpg","assets/img/BMW E90 AUTOMATIK 2.0 DISEL 130 KW 177 PS VITI 2008/5.jpg"] },
+        { id: 10, brand: "Mercedes", model: "C180 Kompressor", year: 2004, km: 85000, price: 7500, fuel: "Benzine", transmission: "Automatic", engine: "1.8 Kompressor", image: "assets/img/MERCEDES C CLASS 180 BENZIN 2004 AUTOMATIK/5.jpg", gallery: ["assets/img/MERCEDES C CLASS 180 BENZIN 2004 AUTOMATIK/1.jpg","assets/img/MERCEDES C CLASS 180 BENZIN 2004 AUTOMATIK/2.jpg","assets/img/MERCEDES C CLASS 180 BENZIN 2004 AUTOMATIK/3.jpg","assets/img/MERCEDES C CLASS 180 BENZIN 2004 AUTOMATIK/4.jpg","assets/img/MERCEDES C CLASS 180 BENZIN 2004 AUTOMATIK/5.jpg"] },
+        { id: 11, brand: "Skoda", model: "Octavia 1.4 TSI", year: 2015, km: 85000, price: 12500, fuel: "Benzine", transmission: "Manual", engine: "1.4 TSI", image: "assets/img/shkoda1/1.jpg", gallery: ["assets/img/shkoda1/1.jpg","assets/img/shkoda1/2.jpg","assets/img/shkoda1/3.jpg","assets/img/shkoda1/4.jpg","assets/img/shkoda1/5.jpg"] },
+        { id: 12, brand: "Seat", model: "Ibiza FR 2.0 TDI", year: 2015, km: 85000, price: 10500, fuel: "Diesel", transmission: "Manual", engine: "2.0 TDI", image: "assets/img/SEAT IBIZA FR 2.0 TDI 143PS/1.jpg", gallery: ["assets/img/SEAT IBIZA FR 2.0 TDI 143PS/1.jpg","assets/img/SEAT IBIZA FR 2.0 TDI 143PS/2.jpg","assets/img/SEAT IBIZA FR 2.0 TDI 143PS/3.jpg","assets/img/SEAT IBIZA FR 2.0 TDI 143PS/4.jpg","assets/img/SEAT IBIZA FR 2.0 TDI 143PS/5.jpg"] },
+        { id: 13, brand: "Volkswagen", model: "Tiguan 2.0 TDI 4x4", year: 2009, km: 85000, price: 12500, fuel: "Diesel", transmission: "Manual", engine: "2.0 TDI", image: "assets/img/TIGUAN 2.0 TDI 4x4 viti 2009 nga CH/1.jpg", gallery: ["assets/img/TIGUAN 2.0 TDI 4x4 viti 2009 nga CH/1.jpg","assets/img/TIGUAN 2.0 TDI 4x4 viti 2009 nga CH/2.jpg","assets/img/TIGUAN 2.0 TDI 4x4 viti 2009 nga CH/3.jpg","assets/img/TIGUAN 2.0 TDI 4x4 viti 2009 nga CH/4.jpg","assets/img/TIGUAN 2.0 TDI 4x4 viti 2009 nga CH/5.jpg"] },
+        { id: 14, brand: "Fiat", model: "Bravo 1.9", year: 2015, km: 85000, price: 8500, fuel: "Diesel", transmission: "Manual", engine: "1.9 Multijet", image: "assets/img/FIAT BRAVO 1.9/1.jpg", gallery: ["assets/img/FIAT BRAVO 1.9/1.jpg","assets/img/FIAT BRAVO 1.9/2.jpg","assets/img/FIAT BRAVO 1.9/3.jpg","assets/img/FIAT BRAVO 1.9/4.jpg","assets/img/FIAT BRAVO 1.9/5.jpg","assets/img/FIAT BRAVO 1.9/6.jpg"] },
+        { id: 15, brand: "BMW", model: "X3 M Package", year: 2008, km: 85000, price: 14500, fuel: "Diesel", transmission: "Manual", engine: "2.0 D", image: "assets/img/BMW X3 MPaket 2.0 2008 nga ch 🇨🇭🇨🇭/1.jpg", gallery: ["assets/img/BMW X3 MPaket 2.0 2008 nga ch 🇨🇭🇨🇭/1.jpg","assets/img/BMW X3 MPaket 2.0 2008 nga ch 🇨🇭🇨🇭/2.jpg","assets/img/BMW X3 MPaket 2.0 2008 nga ch 🇨🇭🇨🇭/3.jpg","assets/img/BMW X3 MPaket 2.0 2008 nga ch 🇨🇭🇨🇭/4.jpg","assets/img/BMW X3 MPaket 2.0 2008 nga ch 🇨🇭🇨🇭/5.jpg"] },
+        { id: 16, brand: "BMW", model: "X3", year: 2015, km: 85000, price: 19500, fuel: "Diesel", transmission: "Automatic", engine: "2.0 D", image: "assets/img/Bmw X3/1.jpg", gallery: ["assets/img/Bmw X3/1.jpg","assets/img/Bmw X3/2.jpg","assets/img/Bmw X3/3.jpg","assets/img/Bmw X3/4.jpg","assets/img/Bmw X3/5.jpg"] },
+        { id: 17, brand: "Opel", model: "Corsa D 1.4", year: 2008, km: 85000, price: 5500, fuel: "Benzine", transmission: "Manual", engine: "1.4", image: "assets/img/CORSA D 1.4 BENZIN 2008 NGA CH/1.jpg", gallery: ["assets/img/CORSA D 1.4 BENZIN 2008 NGA CH/1.jpg","assets/img/CORSA D 1.4 BENZIN 2008 NGA CH/2.jpg","assets/img/CORSA D 1.4 BENZIN 2008 NGA CH/3.jpg","assets/img/CORSA D 1.4 BENZIN 2008 NGA CH/4.jpg"] },
+        { id: 18, brand: "Volkswagen", model: "Polo 1.0", year: 2014, km: 85000, price: 8500, fuel: "Benzine", transmission: "Manual", engine: "1.0", image: "assets/img/POLO 1.0 BENZIN 2014 NGA CH/1.jpg", gallery: ["assets/img/POLO 1.0 BENZIN 2014 NGA CH/1.jpg","assets/img/POLO 1.0 BENZIN 2014 NGA CH/2.jpg","assets/img/POLO 1.0 BENZIN 2014 NGA CH/3.jpg","assets/img/POLO 1.0 BENZIN 2014 NGA CH/4.jpg"] }
+    ];
+
+    let slideIndices = {};
+    let currentLightboxSlider = null;
+    let currentLightboxIndex = 0;
+
+    function renderCars() {
+        const container = document.getElementById('carsContainer');
+        if (!container) return;
+
+        const brandFilter = document.getElementById('filterBrand').value;
+        const maxPrice = parseInt(document.getElementById('filterPrice').value) || 1000000;
+        const minYear = parseInt(document.getElementById('filterYear').value) || 0;
+
+        const filtered = carsData.filter(car => {
+            if (brandFilter !== 'all' && car.brand.toLowerCase() !== brandFilter.toLowerCase()) return false;
+            if (car.price > maxPrice) return false;
+            if (car.year < minYear) return false;
+            return true;
+        });
+
+        if (filtered.length === 0) {
+            container.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:60px; background:#1A1A1A; border-radius:20px;">Nuk u gjet asnjë veturë me këto kritere.</div>';
+            return;
+        }
+
+        container.innerHTML = filtered.map((car, idx) => `
+            <div class="car-card" data-brand="${car.brand.toLowerCase()}" data-price="${car.price}" data-year="${car.year}">
+                <div class="car-img-container">
+                    <div class="car-img-slider" id="slider-${car.id}">
+                        ${car.gallery.map((img, i) => `<img src="${img}" alt="${car.brand} ${car.model}" onerror="this.src='https://placehold.co/600x400/1a1a1a/E31B23?text=${car.brand}+${car.model}'" onclick="openLightbox(${car.id}, ${i})">`).join('')}
+                    </div>
+                    <button class="slider-btn slider-prev" onclick="prevSlide(${car.id})">❮</button>
+                    <button class="slider-btn slider-next" onclick="nextSlide(${car.id})">❯</button>
+                    <div class="slider-dots" id="dots-${car.id}"></div>
+                </div>
+                <div class="car-info">
+                    <h3 class="car-title">${car.brand} ${car.model}</h3>
+                    <div class="car-details">
+                        <span>📅 ${car.year}</span>
+                        <span>📊 ${car.km.toLocaleString()} km</span>
+                    </div>
+                    <div class="price">Kontakto për çmim</div>
+                    <button class="btn-outline" onclick="showDetails(${car.id})"><i class="fas fa-info-circle"></i> Detaje</button>
+                </div>
+            </div>
+        `).join('');
+
+        // Inicializo sliderat pas renderimit
+        setTimeout(() => initAllSliders(), 100);
+    }
+
+    function initSlider(sliderId, totalSlides) {
+        slideIndices[sliderId] = 0;
+        updateSlider(sliderId, totalSlides);
+        createDots(sliderId, totalSlides);
+    }
+
+    function updateSlider(sliderId, totalSlides) {
+        const slider = document.getElementById(`slider-${sliderId}`);
+        if (slider) {
+            slider.style.transform = `translateX(-${slideIndices[sliderId] * 100}%)`;
+        }
+        updateDots(sliderId, totalSlides);
+    }
+
+    function createDots(sliderId, totalSlides) {
+        const dotsContainer = document.getElementById(`dots-${sliderId}`);
+        if (dotsContainer && totalSlides > 1) {
+            dotsContainer.innerHTML = '';
+            for (let i = 0; i < totalSlides; i++) {
+                const dot = document.createElement('div');
+                dot.className = 'dot';
+                dot.onclick = (function(index) {
+                    return function() {
+                        slideIndices[sliderId] = index;
+                        updateSlider(sliderId, totalSlides);
+                    };
+                })(i);
+                dotsContainer.appendChild(dot);
+            }
+            updateDots(sliderId, totalSlides);
+        }
+    }
+
+    function updateDots(sliderId, totalSlides) {
+        const dots = document.querySelectorAll(`#dots-${sliderId} .dot`);
+        dots.forEach((dot, index) => {
+            if (index === slideIndices[sliderId]) {
+                dot.classList.add('active');
+            } else {
+                dot.classList.remove('active');
+            }
+        });
+    }
+
+    function prevSlide(sliderId) {
+        const totalSlides = document.querySelectorAll(`#slider-${sliderId} img`).length;
+        if (totalSlides > 1) {
+            slideIndices[sliderId] = (slideIndices[sliderId] - 1 + totalSlides) % totalSlides;
+            updateSlider(sliderId, totalSlides);
+        }
+    }
+
+    function nextSlide(sliderId) {
+        const totalSlides = document.querySelectorAll(`#slider-${sliderId} img`).length;
+        if (totalSlides > 1) {
+            slideIndices[sliderId] = (slideIndices[sliderId] + 1) % totalSlides;
+            updateSlider(sliderId, totalSlides);
+        }
+    }
+
+    function initAllSliders() {
+        const sliders = document.querySelectorAll('[id^="slider-"]');
+        sliders.forEach(slider => {
+            const id = parseInt(slider.id.split('-')[1]);
+            const totalSlides = slider.querySelectorAll('img').length;
+            if (totalSlides > 0 && !slideIndices[id]) {
+                initSlider(id, totalSlides);
+            }
+        });
+    }
+
+    function openLightbox(sliderId, imageIndex) {
+        currentLightboxSlider = sliderId;
+        currentLightboxIndex = imageIndex;
+        updateLightboxImage();
+        document.getElementById('lightbox').classList.add('show');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+        document.getElementById('lightbox').classList.remove('show');
+        document.body.style.overflow = 'auto';
+    }
+
+    function updateLightboxImage() {
+        const slider = document.getElementById(`slider-${currentLightboxSlider}`);
+        const images = slider ? slider.querySelectorAll('img') : [];
+        if (images.length > 0) {
+            document.getElementById('lightboxImage').src = images[currentLightboxIndex].src;
+        }
+    }
+
+    function prevLightboxImage() {
+        const slider = document.getElementById(`slider-${currentLightboxSlider}`);
+        const totalImages = slider ? slider.querySelectorAll('img').length : 0;
+        if (totalImages > 0) {
+            currentLightboxIndex = (currentLightboxIndex - 1 + totalImages) % totalImages;
+            updateLightboxImage();
+        }
+    }
+
+    function nextLightboxImage() {
+        const slider = document.getElementById(`slider-${currentLightboxSlider}`);
+        const totalImages = slider ? slider.querySelectorAll('img').length : 0;
+        if (totalImages > 0) {
+            currentLightboxIndex = (currentLightboxIndex + 1) % totalImages;
+            updateLightboxImage();
+        }
+    }
+
+    function showDetails(carId) {
+        const car = carsData.find(c => c.id === carId);
+        if (!car) return;
+
+        const galleryHtml = car.gallery.map((img, idx) => 
+            `<img src="${img}" alt="${car.brand} ${car.model}" onclick="openLightbox(${car.id}, ${idx})" style="cursor:pointer;">`
+        ).join('');
+
+        document.getElementById('modalTitle').innerHTML = `${car.brand} ${car.model} (${car.year})`;
+        document.getElementById('modalGallery').innerHTML = galleryHtml;
+        document.getElementById('modalDescription').innerHTML = `<strong>Përshkrimi:</strong> ${car.brand} ${car.model} është në gjendje perfekte, e servisuar rregullisht.`;
+        document.getElementById('modalSpecs').innerHTML = `
+            <div class="specs">
+                <p><i class="fas fa-calendar"></i> Viti: ${car.year}</p>
+                <p><i class="fas fa-tachometer-alt"></i> Kilometra: ${car.km.toLocaleString()} km</p>
+                <p><i class="fas fa-euro-sign"></i> Çmimi: Kontakto për çmim</p>
+                <p><i class="fas fa-gas-pump"></i> Karburanti: ${car.fuel}</p>
+                <p><i class="fas fa-cogs"></i> Transmisioni: ${car.transmission}</p>
+                <p><i class="fas fa-tachometer-alt"></i> Motori: ${car.engine}</p>
+            </div>
+        `;
+
+        document.getElementById('carModal').classList.add('show');
+    }
+
+    function closeModal() {
+        document.getElementById('carModal').classList.remove('show');
+    }
+
+    function contactForCar() {
+        closeModal();
+        window.location.href = 'index.html#contact';
+    }
+
+    function filterCars() {
+        const brand = document.getElementById('filterBrand').value;
+        const maxPrice = parseInt(document.getElementById('filterPrice').value) || 1000000;
+        const minYear = parseInt(document.getElementById('filterYear').value) || 0;
+
+        const cards = document.querySelectorAll('.car-card');
+        cards.forEach(card => {
+            const cardBrand = card.getAttribute('data-brand');
+            const cardPrice = parseInt(card.getAttribute('data-price'));
+            const cardYear = parseInt(card.getAttribute('data-year'));
+
+            const matchBrand = (brand === 'all' || cardBrand === brand);
+            const matchPrice = cardPrice <= maxPrice;
+            const matchYear = cardYear >= minYear;
+
+            card.style.display = (matchBrand && matchPrice && matchYear) ? '' : 'none';
+        });
+    }
+
+    function resetFilters() {
+        document.getElementById('filterBrand').value = 'all';
+        document.getElementById('filterPrice').value = '';
+        document.getElementById('filterYear').value = '';
+        filterCars();
+    }
+
+    window.onclick = (e) => {
+        const modal = document.getElementById('carModal');
+        const lightbox = document.getElementById('lightbox');
+        if (e.target === modal) closeModal();
+        if (e.target === lightbox) closeLightbox();
+    };
+
+    document.addEventListener('keydown', (e) => {
+        const lightbox = document.getElementById('lightbox');
+        if (lightbox.classList.contains('show')) {
+            if (e.key === 'ArrowLeft') prevLightboxImage();
+            if (e.key === 'ArrowRight') nextLightboxImage();
+            if (e.key === 'Escape') closeLightbox();
+        }
+    });
+
+    // Inicializimi
+    renderCars();
+</script>
+</body>
+</html>
